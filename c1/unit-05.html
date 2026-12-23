@@ -124,4 +124,95 @@ all('.question').forEach(q=>{
 });
 all('.checklist input[type=checkbox]').forEach((c,i)=>{try{c.checked=localStorage.getItem(KEY+'check'+i)==='1'}catch(e){}c.addEventListener('change',()=>{try{localStorage.setItem(KEY+'check'+i,c.checked?'1':'0')}catch(e){}})});
 update();
-})();</script></body></html>
+})();</script>
+<style>
+.vocab-audio{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.vocab-audio .btn{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--card);color:var(--ink)}
+.vocab-audio .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+.vocab-audio .flash{width:100%;min-height:190px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;padding:20px;cursor:pointer;text-align:center}
+.vocab-audio .word{font:700 1.9rem Arial,sans-serif;direction:ltr;color:var(--brand);margin:4px 0}
+.vocab-audio .meaning{font-size:1.2rem;font-weight:700;color:var(--brand)}
+.vocab-audio .example{direction:ltr;text-align:left;font:1rem/1.8 Arial,sans-serif;color:var(--muted);margin-top:10px}
+.vocab-audio .audio-status{font-size:.88rem;color:var(--muted);min-height:1.5em;text-align:center}
+</style>
+<script>
+(function(){
+ const say=(text,status)=>{
+  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){if(status)status.textContent='ميزة النطق غير مدعومة في هذا المتصفح.';return;}
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang='en-US';utterance.rate=.88;
+  if(status){utterance.onstart=()=>status.textContent='جارٍ تشغيل النطق…';utterance.onend=()=>status.textContent='';utterance.onerror=()=>status.textContent='تعذر تشغيل الصوت؛ حاول مرة أخرى.';}
+  window.speechSynthesis.speak(utterance);
+ };
+ const makeFlash=(items,anchor)=>{
+  if(!items.length||!anchor)return;
+  const host=document.createElement('div');host.className='vocab-audio card';
+  const controls=document.createElement('div');controls.className='row';controls.style.cssText='display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap';
+  const count=document.createElement('span');count.className='small';count.style.marginInlineEnd='8px';
+  const button=(label,cls)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(cls?' '+cls:'');b.textContent=label;return b};
+  const shuffle=button('خلط البطاقات'),prev=button('السابق'),speak=button('🔊 استمع للنطق','primary'),next=button('التالي');
+  const flash=button('','flash');flash.setAttribute('aria-label','اقلب بطاقة المفردة');
+  const status=document.createElement('div');status.className='audio-status';status.setAttribute('aria-live','polite');
+  controls.append(count,shuffle,prev,speak,next);host.append(controls,flash,status);
+  anchor.parentNode.insertBefore(host,anchor);
+  let index=0,flipped=false;
+  const render=()=>{
+   const item=items[index];count.textContent='المفردة '+(index+1)+' من '+items.length;
+   flash.innerHTML='';
+   if(flipped){
+    const meaning=document.createElement('div');meaning.className='meaning';meaning.textContent=item.meaning||'';
+    const example=document.createElement('div');example.className='example';example.textContent=item.example||'';
+    const hint=document.createElement('div');hint.className='small';hint.textContent='اضغط للعودة إلى الكلمة';
+    flash.append(meaning,example,hint);
+   }else{
+    const word=document.createElement('div');word.className='word';word.textContent=item.word;
+    const hint=document.createElement('div');hint.className='small';hint.textContent='اضغط لرؤية المعنى والمثال';
+    flash.append(word,hint);
+   }
+   status.textContent='';
+  };
+  flash.addEventListener('click',()=>{flipped=!flipped;render()});
+  prev.addEventListener('click',()=>{index=(index+items.length-1)%items.length;flipped=false;render()});
+  next.addEventListener('click',()=>{index=(index+1)%items.length;flipped=false;render()});
+  speak.addEventListener('click',()=>say(items[index].word+'. '+(items[index].example||''),status));
+  shuffle.addEventListener('click',()=>{for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}index=0;flipped=false;render()});
+  render();
+ };
+ const path=location.pathname;
+ if(path.endsWith('/unit-01.html')){
+  const flash=document.querySelector('#flash');
+  const row=document.querySelector('#vocab .row');
+  if(flash&&row){
+   const speak=document.createElement('button');speak.type='button';speak.className='btn primary';speak.textContent='🔊 استمع للنطق';speak.id='c1SpeakWord';
+   const status=document.createElement('span');status.className='small';status.setAttribute('aria-live','polite');
+   row.append(speak,status);
+   const sync=()=>{const word=flash.querySelector('.word');if(word&&word.textContent.trim())flash.dataset.currentWord=word.textContent.trim();};
+   new MutationObserver(sync).observe(flash,{childList:true,subtree:true,characterData:true});sync();
+   speak.addEventListener('click',()=>say(flash.dataset.currentWord||'',status));
+  }
+ }else if(path.match(/unit-0[234]\.html$/)){
+  const root=document.querySelector('#words');
+  if(root){
+   const items=[...root.querySelectorAll(':scope > .card')].map(card=>{
+    const head=card.querySelector('.en');const word=head?head.textContent.replace(/^\s*\d+\.\s*/,'').trim():'';
+    const meaning=[...card.children].find(el=>el.tagName==='DIV'&&!el.classList.contains('small'))?.textContent.trim()||'';
+    const example=card.querySelector('.small')?.textContent.trim()||'';
+    return {word,meaning,example};
+   }).filter(x=>x.word);
+   root.hidden=true;makeFlash(items,root);
+  }
+ }else if(path.match(/unit-0[56]\.html$/)){
+  const root=document.querySelector('#vocab .vocab');
+  if(root){
+   const items=[...root.querySelectorAll(':scope > .word')].map(card=>({
+    word:card.querySelector('.en')?.textContent.trim()||'',
+    meaning:card.querySelector('b')?.textContent.trim()||'',
+    example:card.querySelector('.example')?.textContent.trim()||''
+   })).filter(x=>x.word);
+   root.hidden=true;makeFlash(items,root);
+  }
+ }
+})();
+</script>
+</body></html>
