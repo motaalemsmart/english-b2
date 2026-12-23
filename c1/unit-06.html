@@ -149,7 +149,7 @@ update();
   window.speechSynthesis.speak(utterance);
  };
  const addCardsTab=(panel)=>{
-  const nav=document.querySelector('nav');
+  const nav=document.querySelector('nav, .tabs');
   if(!nav||nav.querySelector('button[data-tab="cards"]'))return null;
   const btn=document.createElement('button');btn.type='button';btn.dataset.tab='cards';btn.textContent='بطاقات المفردات';
   nav.insertBefore(btn,nav.firstElementChild);
@@ -226,7 +226,7 @@ update();
    vocab.querySelector('h2').textContent='اختبار المفردات';
    const p=vocab.querySelector('.lead');if(p)p.textContent='اختبر فهمك لمعاني المفردات واستخدامها في السياق، مع التصحيح والتفسير.';
    const begin=document.querySelector('#begin');
-   if(begin){const old=begin.onclick;begin.onclick=()=>{if(old)old();document.querySelector('nav button[data-tab="cards"]')?.click();};}
+   if(begin){const old=begin.onclick;begin.onclick=()=>{if(old)old();document.querySelector('nav button[data-tab="cards"], .tabs button[data-tab="cards"]')?.click();};}
   }
  }else if(path.match(/unit-0[234]\.html$/)){
   const root=document.querySelector('#words');
