@@ -21,6 +21,9 @@
 .options{display:grid;gap:7px;margin-top:10px}
 .options label{display:block;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
 .options label:has(input:checked){border-color:var(--brand2);background:var(--warm)}
+.options label.correct{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.options label.incorrect{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+button[id^="check"]{display:none!important}
 .options input{margin-left:7px;accent-color:var(--brand)}
 .feedback{display:none;margin-top:9px;padding:9px 12px;border-radius:9px}
 .feedback.show{display:block}.feedback.correct{background:var(--okbg);color:var(--ok)}.feedback.incorrect{background:var(--badbg);color:var(--bad)}
@@ -84,10 +87,38 @@ const writing=$('#writing'),count=$('#wordCount'),status=$('#saveStatus');
 if(writing&&count){const wc=s=>s.trim()?s.trim().split(/\\s+/).length:0;try{const v=localStorage.getItem(KEY+'draft');if(v!==null)writing.value=v}catch(e){}const upd=()=>count.textContent='عدد الكلمات: '+wc(writing.value);upd();writing.addEventListener('input',upd);
 $('#saveDraft')?.addEventListener('click',()=>{try{localStorage.setItem(KEY+'draft',writing.value);status.textContent=' — تم حفظ المسودة محليًا.'}catch(e){status.textContent=' — تعذر الحفظ في هذا المتصفح.'}});
 $('#clearDraft')?.addEventListener('click',()=>{writing.value='';upd();try{localStorage.removeItem(KEY+'draft')}catch(e){}status.textContent=' — مُسحت المسودة المحفوظة.'});}
-const groups=[...new Set($('.question').map(q=>q.closest('[id]')?.id).filter(id=>id&&/Quiz|quiz/.test(id)))];
+
 const scores={};
-function grade(id,resultId){const qs=$('#'+id+' .question');let score=0,answered=0;qs.forEach(q=>{const chosen=q.querySelector('input:checked'),fb=q.querySelector('.feedback');fb.className='feedback show';if(!chosen){fb.classList.add('incorrect');fb.textContent='لم تختر إجابة. '+q.dataset.explain;return;}answered++;if(chosen.value===q.dataset.answer){score++;fb.classList.add('correct');fb.textContent='إجابة صحيحة. '+q.dataset.explain;}else{fb.classList.add('incorrect');fb.textContent='ليست الإجابة الأدق. '+q.dataset.explain;}});scores[id]=score;const out=$('#'+resultId);if(out)out.textContent='النتيجة: '+score+' من '+qs.length+' — أجبت عن '+answered+' أسئلة.';done.add('reading');done.add('practice');update();const summary=$('#progressSummary');if(summary)summary.textContent=Object.entries(scores).map(([k,v])=>k+': '+v).join(' · ');}
-$('button[id^="check"]').forEach(b=>b.addEventListener('click',()=>{const container=b.parentElement;const qid=container.id;const result=container.querySelector('.result')?.id;grade(qid,result);}));
-$('.checklist input[type=checkbox]').forEach((c,i)=>{try{c.checked=localStorage.getItem(KEY+'check'+i)==='1'}catch(e){}c.addEventListener('change',()=>{try{localStorage.setItem(KEY+'check'+i,c.checked?'1':'0')}catch(e){}})});
+function finishQuiz(id){
+ const qs=$('#'+id+' .question');
+ if(!qs.length||!qs.every(q=>q.dataset.done==='1'))return;
+ const score=qs.filter(q=>q.dataset.correct==='1').length;
+ scores[id]=score;
+ const result=$('#'+id+' .result');
+ if(result)result.textContent='النتيجة: '+score+' من '+qs.length+' — أحسنت، أكملت التدريب.';
+ done.add(id==='quiz'||id==='readingQuiz'?'reading':'practice');
+ const summary=$('#progressSummary');
+ if(summary)summary.textContent=Object.entries(scores).map(([k,v])=>k+': '+v).join(' · ');
+ update();
+}
+$('.question').forEach(q=>{
+ q.querySelectorAll('input[type=radio]').forEach(input=>input.addEventListener('change',()=>{
+  if(q.dataset.done==='1')return;
+  const chosen=q.querySelector('input:checked');if(!chosen)return;
+  const correct=chosen.value===q.dataset.answer;
+  q.dataset.done='1';q.dataset.correct=correct?'1':'0';
+  q.querySelectorAll('input').forEach(x=>{
+   x.disabled=true;
+   const label=x.closest('label');
+   if(x.value===q.dataset.answer)label?.classList.add('correct');
+   if(x===chosen&&!correct)label?.classList.add('incorrect');
+  });
+  const fb=q.querySelector('.feedback');
+  fb.className='feedback show '+(correct?'correct':'incorrect');
+  fb.textContent=(correct?'إجابة صحيحة. ':'ليست الإجابة الأدق. ')+q.dataset.explain;
+  const parent=q.closest('[id]');
+  if(parent)finishQuiz(parent.id);
+ }));
+});
 update();
 })();</script></body></html>
