@@ -242,7 +242,7 @@ update();
    const start=document.querySelector('#start');
    if(start){const old=start.onclick;start.onclick=()=>{if(old)old();document.querySelector('nav button[data-tab="cards"]')?.click();};}
   }
- }else if(path.match(/unit-0[56]\.html$/)){
+ }else if(path.match(/unit-0[567]\.html$/)){
   const root=document.querySelector('#vocab .vocab');
   if(root){
    const items=[...root.querySelectorAll(':scope > .word')].map(card=>({
