@@ -236,6 +236,9 @@ update();
     return {word,meaning,example};
    }).filter(x=>x.word);
    makeFlash(items,root);
+   const note=document.createElement('p');note.className='lead';note.textContent='اختبار المفردات والتحليل موجود في قسم التدريبات؛ انتقل إليه بعد مراجعة البطاقات.';
+   const practice=document.createElement('button');practice.type='button';practice.className='btn';practice.textContent='انتقل إلى اختبار المفردات';practice.addEventListener('click',()=>document.querySelector('nav button[data-tab="practice"]')?.click());
+   document.querySelector('#vocab')?.append(note,practice);
    const start=document.querySelector('#start');
    if(start){const old=start.onclick;start.onclick=()=>{if(old)old();document.querySelector('nav button[data-tab="cards"]')?.click();};}
   }
