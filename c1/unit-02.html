@@ -79,7 +79,7 @@ update();
  };
  const addCardsTab=(panel)=>{
   const nav=document.querySelector('nav');
-  if(!nav||document.querySelector('#cards'))return null;
+  if(!nav||nav.querySelector('button[data-tab="cards"]'))return null;
   const btn=document.createElement('button');btn.type='button';btn.dataset.tab='cards';btn.textContent='بطاقات المفردات';
   nav.insertBefore(btn,nav.firstElementChild);
   btn.addEventListener('click',()=>{
