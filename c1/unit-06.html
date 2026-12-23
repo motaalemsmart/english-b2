@@ -74,34 +74,38 @@ button[id^="check"]{display:none!important}
 <h3>قائمة المراجعة الذاتية</h3><div class="checklist"><label><input type="checkbox"> وصفت الرسالة دون تحريف أو مبالغة.</label><label><input type="checkbox"> ميزت بين الوقائع والرأي والتفسير.</label><label><input type="checkbox"> حللت التأطير واللغة المشحونة أو الأرقام عند وجودها.</label><label><input type="checkbox"> أشرت إلى مصدر أو منظور إضافي للتحقق.</label><label><input type="checkbox"> تناولت حجة مضادة أو تفسيرًا بديلًا بإنصاف.</label><label><input type="checkbox"> استخدمت مفردات C1 وراجعت عدد الكلمات والترابط.</label></div>
 <h2>6. تحدث وأقنع بمسؤولية</h2><p>قدّم إجابة شفوية مدتها دقيقتان إلى ثلاث دقائق عن أحد الموضوعات التالية:</p><ul><li>Can a headline be factually accurate and still mislead its audience?</li><li>Should social media platforms be responsible for the way misleading content spreads?</li><li>How can journalists make complex statistics accessible without oversimplifying them?</li></ul><p class="hint">نظّم إجابتك: موقف واضح، دليل أو مثال، اعتراض محتمل، ثم رد متزن.</p>
 <h2>تقييم التقدم</h2><div class="result" id="progressSummary">لم تُصحّح التدريبات بعد.</div><p class="hint">تُحسب نتائج الاختبارات داخل الصفحة، وتُحفظ مسودة الكتابة محليًا على جهازك عند الضغط على زر الحفظ.</p></section><footer><a href="https://motaalemsmart.wordpress.com/english/">العودة إلى الصفحة الرئيسية لتعلّم الإنجليزية</a>　│　<a href="./index.html">فهرس وحدات C1</a>　│　<a href="./unit-05.html">الوحدة السابقة</a></footer></main>
-<script>
-(function(){
+<script>(function(){
 const KEY='c1u06:';
-const $=s=>document.querySelector(s), $=s=>[...document.querySelectorAll(s)];
-const panels=$('.panel'),tabs=$('#tabs button'),done=new Set();
-function update(){const n=done.size;$('#fill').style.width=(n/5*100)+'%';$('#progress').textContent='أنجزت '+n+' من 5 أقسام';}
+const one=s=>document.querySelector(s);
+const all=s=>Array.from(document.querySelectorAll(s));
+const panels=all('.panel'),tabs=all('#tabs button'),done=new Set();
+function update(){const n=done.size;one('#fill').style.width=(n/5*100)+'%';one('#progress').textContent='أنجزت '+n+' من 5 أقسام';}
 function show(id){panels.forEach(p=>p.classList.toggle('on',p.id===id));tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)));done.add(id);update();window.scrollTo({top:0,behavior:'smooth'});}
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
-$('#start')?.addEventListener('click',()=>show('vocab'));
-const writing=$('#writing'),count=$('#wordCount'),status=$('#saveStatus');
-if(writing&&count){const wc=s=>s.trim()?s.trim().split(/\\s+/).length:0;try{const v=localStorage.getItem(KEY+'draft');if(v!==null)writing.value=v}catch(e){}const upd=()=>count.textContent='عدد الكلمات: '+wc(writing.value);upd();writing.addEventListener('input',upd);
-$('#saveDraft')?.addEventListener('click',()=>{try{localStorage.setItem(KEY+'draft',writing.value);status.textContent=' — تم حفظ المسودة محليًا.'}catch(e){status.textContent=' — تعذر الحفظ في هذا المتصفح.'}});
-$('#clearDraft')?.addEventListener('click',()=>{writing.value='';upd();try{localStorage.removeItem(KEY+'draft')}catch(e){}status.textContent=' — مُسحت المسودة المحفوظة.'});}
-
+one('#start')?.addEventListener('click',()=>show('vocab'));
+const writing=one('#writing'),count=one('#wordCount'),status=one('#saveStatus');
+if(writing&&count){
+ const wc=s=>s.trim()?s.trim().split(/\\s+/).length:0;
+ try{const v=localStorage.getItem(KEY+'draft');if(v!==null)writing.value=v}catch(e){}
+ const upd=()=>count.textContent='عدد الكلمات: '+wc(writing.value);
+ upd();writing.addEventListener('input',upd);
+ one('#saveDraft')?.addEventListener('click',()=>{try{localStorage.setItem(KEY+'draft',writing.value);status.textContent=' — تم حفظ المسودة محليًا.'}catch(e){status.textContent=' — تعذر الحفظ في هذا المتصفح.'}});
+ one('#clearDraft')?.addEventListener('click',()=>{writing.value='';upd();try{localStorage.removeItem(KEY+'draft')}catch(e){}status.textContent=' — مُسحت المسودة المحفوظة.'});
+}
 const scores={};
 function finishQuiz(id){
- const qs=$('#'+id+' .question');
+ const qs=all('#'+id+' .question');
  if(!qs.length||!qs.every(q=>q.dataset.done==='1'))return;
  const score=qs.filter(q=>q.dataset.correct==='1').length;
  scores[id]=score;
- const result=$('#'+id+' .result');
+ const result=one('#'+id+' .result');
  if(result)result.textContent='النتيجة: '+score+' من '+qs.length+' — أحسنت، أكملت التدريب.';
  done.add(id==='quiz'||id==='readingQuiz'?'reading':'practice');
- const summary=$('#progressSummary');
+ const summary=one('#progressSummary');
  if(summary)summary.textContent=Object.entries(scores).map(([k,v])=>k+': '+v).join(' · ');
  update();
 }
-$('.question').forEach(q=>{
+all('.question').forEach(q=>{
  q.querySelectorAll('input[type=radio]').forEach(input=>input.addEventListener('change',()=>{
   if(q.dataset.done==='1')return;
   const chosen=q.querySelector('input:checked');if(!chosen)return;
@@ -120,5 +124,6 @@ $('.question').forEach(q=>{
   if(parent)finishQuiz(parent.id);
  }));
 });
+all('.checklist input[type=checkbox]').forEach((c,i)=>{try{c.checked=localStorage.getItem(KEY+'check'+i)==='1'}catch(e){}c.addEventListener('change',()=>{try{localStorage.setItem(KEY+'check'+i,c.checked?'1':'0')}catch(e){}})});
 update();
 })();</script></body></html>
