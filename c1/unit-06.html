@@ -85,7 +85,7 @@ tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
 one('#start')?.addEventListener('click',()=>show('vocab'));
 const writing=one('#writing'),count=one('#wordCount'),status=one('#saveStatus');
 if(writing&&count){
- const wc=s=>s.trim()?s.trim().split(/\\s+/).length:0;
+ const wc=s=>s.trim()?s.trim().split(/\s+/).length:0;
  try{const v=localStorage.getItem(KEY+'draft');if(v!==null)writing.value=v}catch(e){}
  const upd=()=>count.textContent='عدد الكلمات: '+wc(writing.value);
  upd();writing.addEventListener('input',upd);
