@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الوحدة الثامنة C1 | الاقتصاد والعمل ومستقبل المهارات — المتعلم الذكي</title>
+<meta name="description" content="وحدة C1 تفاعلية لتحليل تحولات الاقتصاد والعمل والمهارات وسوق العمل في عصر التقنية.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8fb;--card:#fff;--ink:#16293a;--muted:#5a6b7a;--line:#d7e5f1;--brand:#1d527a;--soft:#eaf3fa;--gold:#f4b400;--warm:#fff7e6;--ok:#1b7f4b;--okbg:#e3f5ea;--bad:#b3261e;--badbg:#fbe7e5}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a24;--card:#16242f;--ink:#e8f0f6;--muted:#9db0c0;--line:#2a4153;--brand:#6bb4e6;--soft:#1b3243;--warm:#33290f;--ok:#6fd49a;--okbg:#173325;--bad:#ff8a80;--badbg:#3a1b19}}
+*{box-sizing:border-box}body{margin:0;padding:0 14px 40px;background:var(--bg);color:var(--ink);font:16px/1.8 Cairo,system-ui,sans-serif}.wrap{max-width:800px;margin:auto}.hero{margin:0 -14px;padding:22px 14px;background:linear-gradient(135deg,#1d527a,#2f7fb8);color:#fff}.in{max-width:800px;margin:auto}.crumb a{color:#ffd166;font-weight:700}.hero h1{font-size:1.45rem;line-height:1.5;margin:8px 0}.goal{color:#e6f2fb;margin:0}.bar{height:9px;background:#ffffff40;border-radius:20px;margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold)}.barlbl{font-size:.86rem;color:#e6f2fb}nav{position:sticky;top:0;z-index:3;display:flex;gap:7px;overflow:auto;margin:0 -14px;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line)}button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:8px 13px;background:var(--card);color:var(--ink);white-space:nowrap}nav button[aria-selected=true],.primary{background:var(--brand);color:#fff;border-color:var(--brand)}nav button.done:after{content:' ✓';color:var(--gold)}.panel{display:none;padding-top:17px}.panel.on{display:block}h2{font-size:1.25rem;color:var(--brand);margin:0 0 6px}.lead,.small,.why{color:var(--muted)}.card,.q{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin:10px 0}.en{direction:ltr;text-align:left;font-family:Arial,sans-serif}.rule{padding:13px;background:var(--warm);border:1px solid var(--line);border-radius:13px;margin:12px 0}.rule code{display:block;direction:ltr;text-align:left;white-space:pre-wrap;font:600 1rem/1.8 Arial}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.opt{white-space:normal;background:var(--soft)}.opt.ok{background:var(--okbg);color:var(--ok)}.opt.no{background:var(--badbg);color:var(--bad)}.opt:disabled{cursor:default}.why{font-size:.9rem}.read{direction:ltr;text-align:left;font:1.03rem/2 Arial,sans-serif}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}textarea{width:100%;min-height:155px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:1rem/1.7 Arial,sans-serif;direction:ltr;text-align:left}.toast{color:var(--ok);font-weight:bold}footer{text-align:center;margin-top:25px;color:var(--muted)}footer a{color:var(--brand);font-weight:700}button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.word{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px}
+.word .en{font-weight:700;color:var(--brand);font-size:1.05rem;margin-bottom:4px}
+.word b{display:block;margin:3px 0}
+.example{direction:ltr;text-align:left;font: .94rem/1.7 Arial,sans-serif;color:var(--muted);margin-top:5px}
+.callout{background:var(--warm);border-right:4px solid var(--gold);padding:12px 14px;border-radius:10px;margin:12px 0}
+.question,.q{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px;margin:12px 0}
+.options{display:grid;gap:7px;margin-top:10px}
+.options label{display:block;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
+.options label:has(input:checked){border-color:var(--brand2);background:var(--warm)}
+.options label.correct{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.options label.incorrect{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+button[id^="check"]{display:none!important}
+.options input{margin-left:7px;accent-color:var(--brand)}
+.feedback{display:none;margin-top:9px;padding:9px 12px;border-radius:9px}
+.feedback.show{display:block}.feedback.correct{background:var(--okbg);color:var(--ok)}.feedback.incorrect{background:var(--badbg);color:var(--bad)}
+.counter,.result,.checklist{margin:10px 0}
+.checklist label{display:block;padding:5px 0}
+@media(max-width:560px){.hero{padding:20px 14px}.hero h1{font-size:1.25rem}.panel{padding:14px}nav{gap:5px}nav button{font-size:.86rem;padding:7px 9px}}
+</style></head>
+<body>
+<header class="hero"><div class="in"><div class="crumb"><a href="./index.html">فهرس وحدات C1</a>　←　الوحدة 8</div><h1>الوحدة 8: الاقتصاد والعمل ومستقبل المهارات <span class="en">(Economics, Work and the Future of Skills)</span></h1><p class="goal">حلّل تحولات أسواق العمل والنماذج الاقتصادية، وناقش أثر التقنية والإنتاجية والمهارات والسياسات في مستقبل العمل.</p><div class="bar"><i id="fill"></i></div><div class="barlbl" id="progress">أنجزت 0 من 5 أقسام</div></div></header><main class="wrap"><nav id="tabs"><button data-tab="intro" aria-selected="true">① التمهيد</button><button data-tab="vocab">② المفردات</button><button data-tab="language">③ الشرح والتحليل</button><button data-tab="reading">④ القراءة النقدية</button><button data-tab="practice">⑤ التطبيق العملي</button></nav><section class="panel on" id="intro"><h2>الاقتصاد والعمل ومستقبل المهارات</h2><p>تتغير طبيعة العمل بفعل الأتمتة والذكاء الاصطناعي والتحولات الديموغرافية وسلاسل الإمداد العالمية. لكن فهم هذه التحولات يتطلب أكثر من توقع اختفاء وظائف أو ظهور أخرى؛ إذ ينبغي تحليل جودة الوظائف، وتوزيع المكاسب، والمهارات المطلوبة، وقدرة المؤسسات على التكيف.</p><p><b>بنهاية الوحدة ستكون قادرًا على:</b> مناقشة مفاهيم الإنتاجية ورأس المال البشري والعمل اللائق، وتحليل أثر الأتمتة، والتمييز بين الارتباط والسببية في البيانات الاقتصادية، وبناء توصيات عملية تراعي العمال وأصحاب الأعمال وصناع السياسات.</p><div class="card"><button class="btn primary" id="start">ابدأ الوحدة</button></div></section><section class="panel" id="vocab"><h2>1. مفردات C1 في الاقتصاد والعمل</h2><p class="muted">انتبه إلى الفروق الدقيقة بين المصطلحات، ولا تستخدمها باعتبارها مترادفات.</p><div class="vocab">
+<div class="word"><div class="en">labour market</div><b>سوق العمل: التفاعل بين عرض العمالة والطلب عليها</b><div class="example">Labour market conditions vary considerably across regions and sectors.</div></div>
+<div class="word"><div class="en">productivity gains</div><b>مكاسب الإنتاجية: زيادة الناتج قياسًا إلى المدخلات</b><div class="example">Productivity gains do not automatically translate into higher wages.</div></div>
+<div class="word"><div class="en">human capital</div><b>رأس المال البشري: المعارف والمهارات والخبرات</b><div class="example">Investment in human capital can strengthen long-term economic capacity.</div></div>
+<div class="word"><div class="en">displacement</div><b>الإحلال أو فقدان العاملين وظائفهم بسبب تغيرات هيكلية أو تقنية</b><div class="example">Automation may lead to job displacement in some routine occupations.</div></div>
+<div class="word"><div class="en">reskilling</div><b>إعادة التأهيل لاكتساب مهارات تؤهل لمسار وظيفي مختلف</b><div class="example">Reskilling programmes can help workers move into emerging occupations.</div></div>
+<div class="word"><div class="en">upskilling</div><b>رفع مستوى المهارات في المجال المهني الحالي</b><div class="example">The company introduced upskilling courses for its technical staff.</div></div>
+<div class="word"><div class="en">decent work</div><b>العمل اللائق الذي يوفر الحقوق والإنصاف والسلامة والدخل المناسب</b><div class="example">Economic growth should be accompanied by access to decent work.</div></div>
+<div class="word"><div class="en">income inequality</div><b>التفاوت في توزيع الدخول</b><div class="example">The analysis examined whether technological change widened income inequality.</div></div>
+<div class="word"><div class="en">precarious employment</div><b>العمل غير المستقر الذي يفتقر إلى الأمان أو الحماية الكافية</b><div class="example">Precarious employment can make household planning considerably harder.</div></div>
+<div class="word"><div class="en">labour force participation</div><b>معدل مشاركة السكان في قوة العمل</b><div class="example">Childcare provision can influence female labour force participation.</div></div>
+<div class="word"><div class="en">structural change</div><b>التغير الهيكلي في بنية الاقتصاد والقطاعات</b><div class="example">Structural change has shifted employment towards service-based industries.</div></div>
+<div class="word"><div class="en">just transition</div><b>التحول العادل الذي يراعي المتأثرين بالتغير الاقتصادي والبيئي</b><div class="example">A just transition includes support for workers and communities affected by industrial change.</div></div>
+</div></section><section class="panel" id="language"><h2>2. تحليل الاقتصاد ومستقبل العمل</h2>
+<h3>أ. الإنتاجية لا تساوي تلقائيًا الرفاه</h3><p>قد تؤدي التقنية إلى زيادة الناتج أو خفض تكلفة بعض المهام، لكن توزيع المكاسب يعتمد على الأجور والمنافسة والضرائب وقوة التفاوض وإتاحة التدريب. لذلك يجب التمييز بين تحسن أداء المؤسسة وتحسن ظروف العاملين.</p><div class="callout"><b>صياغة دقيقة:</b><div class="en">Higher productivity may create room for wage growth, but the distribution of those gains depends on institutional and market conditions.</div>قد تتيح الإنتاجية الأعلى مجالًا لزيادة الأجور، لكن توزيع المكاسب يتوقف على الظروف المؤسسية والسوقية.</div>
+<h3>ب. الأتمتة والمهام والوظائف</h3><p>غالبًا ما تتغير المهام داخل الوظيفة قبل أن تختفي الوظيفة بأكملها. قد تستبدل الأنظمة الآلية بعض المهام الروتينية، بينما تزيد أهمية الحكم المهني والتواصل والإبداع والتحقق من النتائج. تجنب الجزم بأن التقنية «ستقضي على كل الوظائف» أو «ستخلق فرصًا للجميع» دون أدلة.</p><div class="callout"><div class="en">The impact is likely to be task-specific rather than uniform across entire occupations.</div>من المرجح أن يختلف الأثر بحسب المهمة، لا أن يكون موحدًا على المهن بأكملها.</div>
+<h3>ج. إعادة التأهيل ورفع المهارات</h3><p><span class="en">Reskilling</span> يعني تعلم مهارات لمسار أو دور مختلف، بينما <span class="en">upskilling</span> يعني تطوير المهارات اللازمة في الدور الحالي أو القريب منه. نجاح التدريب يتطلب ربطه بطلب حقيقي في سوق العمل، وإتاحة الوقت والتمويل والإرشاد للمتعلمين.</p>
+<h3>د. قراءة المؤشرات الاقتصادية</h3><p>لا يكفي الاستشهاد بنسبة مئوية دون معرفة خط الأساس والفترة والعينة وطريقة القياس. كما أن الارتباط بين متغيرين لا يثبت أن أحدهما سبب الآخر؛ فقد توجد عوامل وسيطة أو تغيرات متزامنة.</p><div class="callout"><b>لغة التحفظ الأكاديمي:</b><div class="en">The figures are consistent with this interpretation, although they do not establish a causal relationship.</div>تتسق الأرقام مع هذا التفسير، لكنها لا تثبت وجود علاقة سببية.</div>
+<h3>هـ. التحول العادل</h3><p>عندما تتغير قطاعات اقتصادية بسبب التقنية أو السياسات البيئية، قد تتوزع التكاليف والمنافع بشكل غير متساوٍ. يركز مفهوم التحول العادل على التدريب والحماية الاجتماعية والحوار مع العمال والمجتمعات المتأثرة، إلى جانب تحقيق أهداف التغيير.</p>
+</section><section class="panel" id="reading"><h2>3. قراءة نقدية: الأتمتة وإعادة تشكيل سوق العمل</h2><p>اقرأ التقرير المختصر، ثم قيّم ما تقوله البيانات وما لا تسمح باستنتاجه.</p>
+<div class="en" style="line-height:1.9;background:#f7fafc;padding:14px;border-radius:12px">A regional study examined the introduction of automated systems across 120 medium-sized firms over a three-year period. Participating firms reported shorter processing times and higher output per employee in several administrative and logistics tasks. However, the employment effects were uneven. Some firms reduced recruitment for routine roles, while others reassigned existing staff to customer support, quality assurance and technical coordination. The study also found that firms offering structured training were more likely to report successful internal redeployment, although the researchers cautioned that these firms may already have had stronger management capacity. The headline finding was that output per employee increased by an average of 11 per cent among participating firms. The report explicitly warned that this figure should not be interpreted as an equivalent increase in wages, nor as evidence that automation alone caused the change. It recommended tracking job quality, pay progression, training access and regional differences over a longer period. Workers’ representatives added that consultation before implementation was essential if productivity improvements were to be accompanied by fair transitions.</div>
+<p>يعرض النص مكاسب في الإنتاجية، لكنه لا يساوي بينها وبين ارتفاع الأجور أو يثبت أن الأتمتة وحدها سببت التحسن. كما يلفت إلى اختلاف قدرة المؤسسات على التدريب وإعادة توزيع المهام.</p>
+<div id="readingQuiz">
+<div class="question" data-answer="b" data-explain="The study reports shorter processing times and higher output per employee in several tasks."><p>1. What improvement did participating firms report?</p><div class="options"><label><input type="radio" name="r1" value="a"> A uniform increase in wages across all sectors.</label><label><input type="radio" name="r1" value="b"> Shorter processing times and higher output per employee in some tasks.</label><label><input type="radio" name="r1" value="c"> The complete elimination of routine work.</label></div><div class="feedback"></div></div>
+<div class="question" data-answer="a" data-explain="The researchers note that firms with stronger management may have been more capable of providing training, so the association is not necessarily causal."><p>2. Why is the training finding treated cautiously?</p><div class="options"><label><input type="radio" name="r2" value="a"> Firms offering training may already have had stronger management capacity.</label><label><input type="radio" name="r2" value="b"> No firm provided any training.</label><label><input type="radio" name="r2" value="c"> Training was measured only through wage levels.</label></div><div class="feedback"></div></div>
+<div class="question" data-answer="c" data-explain="An 11 per cent increase in output per employee is not evidence of an equivalent wage increase."><p>3. What does the 11 per cent figure measure?</p><div class="options"><label><input type="radio" name="r3" value="a"> The increase in average salaries.</label><label><input type="radio" name="r3" value="b"> The share of workers receiving new contracts.</label><label><input type="radio" name="r3" value="c"> The average increase in output per employee among participating firms.</label></div><div class="feedback"></div></div>
+<div class="question" data-answer="b" data-explain="Some staff were reassigned to other functions, while recruitment for some routine roles declined."><p>4. How did employment patterns vary?</p><div class="options"><label><input type="radio" name="r4" value="a"> Every firm dismissed all administrative staff.</label><label><input type="radio" name="r4" value="b"> Some recruitment declined, while some workers moved into different tasks.</label><label><input type="radio" name="r4" value="c"> All firms expanded recruitment at the same rate.</label></div><div class="feedback"></div></div>
+<div class="question" data-answer="a" data-explain="The report recommends tracking job quality, pay, training access and regional differences over a longer period."><p>5. Which additional measures does the report recommend?</p><div class="options"><label><input type="radio" name="r5" value="a"> Job quality, pay progression, training access and regional differences.</label><label><input type="radio" name="r5" value="b"> Only the number of automated systems purchased.</label><label><input type="radio" name="r5" value="c"> Only the total output of the largest firm.</label></div><div class="feedback"></div></div>
+<div class="question" data-answer="c" data-explain="The study supports a nuanced interpretation: productivity gains can coexist with uneven employment outcomes and do not by themselves establish improved wages or job quality."><p>6. Which conclusion is best supported?</p><div class="options"><label><input type="radio" name="r6" value="a"> Automation always improves every worker’s living standards.</label><label><input type="radio" name="r6" value="b"> Automation inevitably causes mass unemployment.</label><label><input type="radio" name="r6" value="c"> Productivity gains may coexist with uneven employment effects and require broader evaluation.</label></div><div class="feedback"></div></div>
+<div class="result" aria-live="polite"></div></div></section><section class="panel" id="practice"><h2>4. تدريب المفردات والتحليل</h2><div id="skillsQuiz">
+<div class="question" data-answer="b" data-explain="Reskilling prepares a worker for a different role or occupational pathway."><p>1. Reskilling primarily involves…</p><div class="options"><label><input type="radio" name="s1" value="a"> improving performance in an unchanged task only.</label><label><input type="radio" name="s1" value="b"> acquiring skills for a different role or pathway.</label><label><input type="radio" name="s1" value="c"> measuring a firm's annual revenue.</label></div><div class="feedback"></div></div>
+<div class="question" data-answer="c" data-explain="Productivity measures output relative to inputs; it does not directly measure wages or job quality."><p>2. An increase in productivity means that…</p><div class="options"><label><input type="radio" name="s2" value="a"> every employee must receive a pay rise.</label><label><input type="radio" name="s2" value="b"> income inequality has necessarily declined.</label><label><input type="radio" name="s2" value="c"> more output is produced relative to the inputs used.</label></div><div class="feedback"></div></div>
+<div class="question" data-answer="a" data-explain="A correlation may be consistent with a causal explanation, but additional evidence is needed to establish causation."><p>3. Two economic indicators move together. What can be concluded?</p><div class="options"><label><input type="radio" name="s3" value="a"> They are associated, but this alone does not establish causation.</label><label><input type="radio" name="s3" value="b"> The first indicator definitely caused the second.</label><label><input type="radio" name="s3" value="c"> The relationship must be coincidental.</label></div><div class="feedback"></div></div>
+<div class="question" data-answer="b" data-explain="A just transition seeks to distribute the costs and benefits of economic change fairly and support affected workers and communities."><p>4. A just transition is concerned with…</p><div class="options"><label><input type="radio" name="s4" value="a"> preventing any change in the economy.</label><label><input type="radio" name="s4" value="b"> ensuring that affected workers and communities receive fair support.</label><label><input type="radio" name="s4" value="c"> prioritising productivity figures over all social outcomes.</label></div><div class="feedback"></div></div>
+<div class="result" aria-live="polite"></div></div>
+<h2>5. مهمة الكتابة: تقييم أثر التقنية في العمل</h2><p><b>اكتب تحليلًا من 250 إلى 300 كلمة باللغة الإنجليزية</b> عن أثر تقنية أو تحول اقتصادي في مهنة أو قطاع تختاره.</p><p>ينبغي أن يتناول تحليلك:</p><ol><li>تحديد التقنية أو التحول والقطاع المتأثر.</li><li>المهام التي قد تتغير أو تظهر أو تتراجع.</li><li>المهارات المطلوبة وكيفية دعم إعادة التأهيل ورفع المهارات.</li><li>توزيع المنافع والمخاطر بين العاملين والمؤسسات والمجتمع.</li><li>توصية واقعية تستند إلى أدلة وتراعي جودة العمل والإنصاف.</li></ol><p class="hint">استخدم ست مفردات على الأقل من الوحدة، وميّز بين الارتباط والسببية وبين الإنتاجية والأجور.</p>
+<textarea id="writing" placeholder="Write your analysis of technological change and work here…"></textarea><div class="counter" id="wordCount">عدد الكلمات: 0</div><button class="btn" type="button" id="saveDraft">حفظ المسودة على هذا الجهاز</button><button class="btn secondary" type="button" id="clearDraft">مسح المسودة</button><span class="hint" id="saveStatus" aria-live="polite"></span>
+<h3>قائمة المراجعة الذاتية</h3><div class="checklist"><label><input type="checkbox"> حددت القطاع والتقنية والسياق.</label><label><input type="checkbox"> فرّقت بين تغير المهام واختفاء الوظائف.</label><label><input type="checkbox"> استخدمت البيانات بحذر ولم أخلط الارتباط بالسببية.</label><label><input type="checkbox"> ناقشت جودة العمل وتوزيع المكاسب والمخاطر.</label><label><input type="checkbox"> اقترحت تدريبًا أو دعمًا قابلًا للتطبيق.</label><label><input type="checkbox"> استخدمت مفردات C1 وروابط منطقية واضحة.</label></div>
+<h2>6. تحدث عن مستقبل العمل</h2><p>قدّم إجابة شفوية مدتها دقيقتان إلى ثلاث دقائق عن أحد الموضوعات:</p><ul><li>Will automation replace jobs or mainly transform the tasks people perform?</li><li>Who should bear the cost of reskilling workers during technological change?</li><li>Can productivity growth be considered successful if job quality deteriorates?</li></ul><p class="hint">نظّم إجابتك: موقف واضح، دليل أو مثال، اعتراض محتمل، ثم توصية متوازنة.</p>
+<h2>تقييم التقدم</h2><div class="result" id="progressSummary">لم تُصحّح التدريبات بعد.</div><p class="hint">تُحسب نتائج الاختبارات داخل الصفحة، وتُحفظ مسودة الكتابة محليًا على جهازك عند الضغط على زر الحفظ.</p></section><footer><a href="https://motaalemsmart.wordpress.com/english/">العودة إلى الصفحة الرئيسية لتعلّم الإنجليزية</a>　│　<a href="./index.html">فهرس وحدات C1</a>　│　<a href="./unit-07.html">الوحدة السابقة</a></footer></main>
+<script>(function(){
+const KEY='c1u08:';
+const one=s=>document.querySelector(s);
+const all=s=>Array.from(document.querySelectorAll(s));
+const panels=all('.panel'),tabs=all('#tabs button'),done=new Set();
+function update(){const n=done.size;one('#fill').style.width=(n/5*100)+'%';one('#progress').textContent='أنجزت '+n+' من 5 أقسام';}
+function show(id){panels.forEach(p=>p.classList.toggle('on',p.id===id));tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)));done.add(id);update();window.scrollTo({top:0,behavior:'smooth'});}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+one('#start')?.addEventListener('click',()=>show('vocab'));
+const writing=one('#writing'),count=one('#wordCount'),status=one('#saveStatus');
+if(writing&&count){
+ const wc=s=>s.trim()?s.trim().split(/\s+/).length:0;
+ try{const v=localStorage.getItem(KEY+'draft');if(v!==null)writing.value=v}catch(e){}
+ const upd=()=>count.textContent='عدد الكلمات: '+wc(writing.value);
+ upd();writing.addEventListener('input',upd);
+ one('#saveDraft')?.addEventListener('click',()=>{try{localStorage.setItem(KEY+'draft',writing.value);status.textContent=' — تم حفظ المسودة محليًا.'}catch(e){status.textContent=' — تعذر الحفظ في هذا المتصفح.'}});
+ one('#clearDraft')?.addEventListener('click',()=>{writing.value='';upd();try{localStorage.removeItem(KEY+'draft')}catch(e){}status.textContent=' — مُسحت المسودة المحفوظة.'});
+}
+const scores={};
+function finishQuiz(id){
+ const qs=all('#'+id+' .question');
+ if(!qs.length||!qs.every(q=>q.dataset.done==='1'))return;
+ const score=qs.filter(q=>q.dataset.correct==='1').length;
+ scores[id]=score;
+ const result=one('#'+id+' .result');
+ if(result)result.textContent='النتيجة: '+score+' من '+qs.length+' — أحسنت، أكملت التدريب.';
+ done.add(id==='quiz'||id==='readingQuiz'?'reading':'practice');
+ const summary=one('#progressSummary');
+ if(summary)summary.textContent=Object.entries(scores).map(([k,v])=>k+': '+v).join(' · ');
+ update();
+}
+all('.question').forEach(q=>{
+ q.querySelectorAll('input[type=radio]').forEach(input=>input.addEventListener('change',()=>{
+  if(q.dataset.done==='1')return;
+  const chosen=q.querySelector('input:checked');if(!chosen)return;
+  const correct=chosen.value===q.dataset.answer;
+  q.dataset.done='1';q.dataset.correct=correct?'1':'0';
+  q.querySelectorAll('input').forEach(x=>{
+   x.disabled=true;
+   const label=x.closest('label');
+   if(x.value===q.dataset.answer)label?.classList.add('correct');
+   if(x===chosen&&!correct)label?.classList.add('incorrect');
+  });
+  const fb=q.querySelector('.feedback');
+  fb.className='feedback show '+(correct?'correct':'incorrect');
+  fb.textContent=(correct?'إجابة صحيحة. ':'ليست الإجابة الأدق. ')+q.dataset.explain;
+  const parent=q.closest('[id]');
+  if(parent)finishQuiz(parent.id);
+ }));
+});
+all('.checklist input[type=checkbox]').forEach((c,i)=>{try{c.checked=localStorage.getItem(KEY+'check'+i)==='1'}catch(e){}c.addEventListener('change',()=>{try{localStorage.setItem(KEY+'check'+i,c.checked?'1':'0')}catch(e){}})});
+update();
+})();</script>
+<style>
+.vocab-audio .btn{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--card);color:var(--ink)}
+.vocab-audio .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+.vocab-audio .flash{width:100%;min-height:190px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;padding:20px;cursor:pointer;text-align:center}
+.vocab-audio .word{font:700 1.9rem Arial,sans-serif;direction:ltr;color:var(--brand);margin:4px 0}
+.vocab-audio .meaning{font-size:1.2rem;font-weight:700;color:var(--brand)}
+.vocab-audio .example{direction:ltr;text-align:left;font:1rem/1.8 Arial,sans-serif;color:var(--muted);margin-top:10px}
+.vocab-audio .audio-status{font-size:.88rem;color:var(--muted);min-height:1.5em;text-align:center}
+.vocab-audio .flash-nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:9px}
+.vocab-audio .flash-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+</style>
+<script>
+(function(){
+ const say=(text,status)=>{
+  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){if(status)status.textContent='ميزة النطق غير مدعومة في هذا المتصفح.';return;}
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang='en-US';utterance.rate=.88;
+  if(status){utterance.onstart=()=>status.textContent='جارٍ تشغيل النطق…';utterance.onend=()=>status.textContent='';utterance.onerror=()=>status.textContent='تعذر تشغيل الصوت؛ حاول مرة أخرى.';}
+  window.speechSynthesis.speak(utterance);
+ };
+ const addCardsTab=(panel)=>{
+  const nav=document.querySelector('nav, .tabs');
+  if(!nav||nav.querySelector('button[data-tab="cards"]'))return null;
+  const btn=document.createElement('button');btn.type='button';btn.dataset.tab='cards';btn.textContent='بطاقات المفردات';
+  nav.insertBefore(btn,nav.firstElementChild);
+  btn.addEventListener('click',()=>{
+   nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b===btn?'true':'false'));
+   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p===panel));
+  });
+  return btn;
+ };
+ const makeFlash=(items,anchor)=>{
+  if(!items.length||!anchor)return;
+  const panel=document.createElement('section');panel.className='panel';panel.id='cards';
+  const h=document.createElement('h2');h.textContent='بطاقات المفردات';
+  const lead=document.createElement('p');lead.className='lead';lead.textContent='راجع الكلمات ومعانيها وأمثلتها. اقلب البطاقة واستمع إلى النطق، وانتقل بين المفردات أو اخلط ترتيبها.';
+  const host=document.createElement('div');host.className='vocab-audio card';
+  const top=document.createElement('div');top.className='flash-top';
+  const count=document.createElement('span');count.className='small';
+  const shuffle=document.createElement('button');shuffle.type='button';shuffle.className='btn';shuffle.textContent='خلط البطاقات';
+  top.append(count,shuffle);
+  const flash=document.createElement('button');flash.type='button';flash.className='flash';flash.setAttribute('aria-label','اقلب بطاقة المفردة');
+  const controls=document.createElement('div');controls.className='flash-nav';
+  const prev=document.createElement('button');prev.type='button';prev.className='btn';prev.textContent='السابق';
+  const speak=document.createElement('button');speak.type='button';speak.className='btn primary';speak.textContent='🔊 استمع';
+  const next=document.createElement('button');next.type='button';next.className='btn';next.textContent='التالي';
+  controls.append(prev,speak,next);
+  const status=document.createElement('div');status.className='audio-status';status.setAttribute('aria-live','polite');
+  host.append(top,flash,controls,status);panel.append(h,lead,host);
+  const first=document.querySelector('.panel');
+  first.parentNode.insertBefore(panel,first);
+  addCardsTab(panel);
+  anchor.hidden=true;
+  let index=0,flipped=false;
+  const render=()=>{
+   const item=items[index];count.textContent='المفردة '+(index+1)+' من '+items.length;
+   flash.replaceChildren();
+   if(flipped){
+    const meaning=document.createElement('div');meaning.className='meaning';meaning.textContent=item.meaning||'';
+    const example=document.createElement('div');example.className='example';example.textContent=item.example||'';
+    const hint=document.createElement('div');hint.className='small';hint.textContent='اضغط للعودة إلى الكلمة';
+    flash.append(meaning,example,hint);
+   }else{
+    const word=document.createElement('div');word.className='word';word.textContent=item.word;
+    const hint=document.createElement('div');hint.className='small';hint.textContent='اضغط لعرض المعنى والمثال';
+    flash.append(word,hint);
+   }
+   status.textContent='';
+  };
+  flash.addEventListener('click',()=>{flipped=!flipped;render()});
+  prev.addEventListener('click',()=>{index=(index+items.length-1)%items.length;flipped=false;render()});
+  next.addEventListener('click',()=>{index=(index+1)%items.length;flipped=false;render()});
+  speak.addEventListener('click',()=>say(items[index].word+'. '+(items[index].example||''),status));
+  shuffle.addEventListener('click',()=>{for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}index=0;flipped=false;render()});
+  render();
+ };
+ const path=location.pathname;
+ if(path.endsWith('/unit-01.html')){
+  const flash=document.querySelector('#flash');
+  const row=document.querySelector('#vocab .row');
+  const card=flash?.closest('.card');
+  if(flash&&row&&card){
+   const speak=document.createElement('button');speak.type='button';speak.className='btn primary';speak.textContent='🔊 استمع';speak.id='c1SpeakWord';
+   const status=document.createElement('span');status.className='small';status.setAttribute('aria-live','polite');
+   row.append(speak,status);
+   const sync=()=>{const word=flash.querySelector('.word');if(word&&word.textContent.trim())flash.dataset.currentWord=word.textContent.trim();};
+   new MutationObserver(sync).observe(flash,{childList:true,subtree:true,characterData:true});sync();
+   speak.addEventListener('click',()=>say(flash.dataset.currentWord||'',status));
+   const panel=document.createElement('section');panel.className='panel';panel.id='cards';
+   const h=document.createElement('h2');h.textContent='بطاقات المفردات';
+   const lead=document.createElement('p');lead.className='lead';lead.textContent='اقلب البطاقات لمراجعة المفردات الدقيقة، واستمع إلى النطق الإنجليزي كما في بقية المستويات.';
+   panel.append(h,lead,card);
+   const first=document.querySelector('.panel');first.parentNode.insertBefore(panel,first);
+   addCardsTab(panel);
+   const vocab=document.querySelector('#vocab');
+   vocab.querySelector('h2').textContent='اختبار المفردات';
+   const p=vocab.querySelector('.lead');if(p)p.textContent='اختبر فهمك لمعاني المفردات واستخدامها في السياق، مع التصحيح والتفسير.';
+   const begin=document.querySelector('#begin');
+   if(begin){const old=begin.onclick;begin.onclick=()=>{if(old)old();document.querySelector('nav button[data-tab="cards"], .tabs button[data-tab="cards"]')?.click();};}
+  }
+ }else if(path.match(/unit-0[234]\.html$/)){
+  const root=document.querySelector('#words');
+  if(root){
+   const items=[...root.querySelectorAll(':scope > .card')].map(card=>{
+    const head=card.querySelector('.en');const word=head?head.textContent.replace(/^\s*\d+\.\s*/,'').trim():'';
+    const meaning=[...card.children].find(el=>el.tagName==='DIV'&&!el.classList.contains('small'))?.textContent.trim()||'';
+    const example=card.querySelector('.small')?.textContent.trim()||'';
+    return {word,meaning,example};
+   }).filter(x=>x.word);
+   makeFlash(items,root);
+   const note=document.createElement('p');note.className='lead';note.textContent='اختبار المفردات والتحليل موجود في قسم التدريبات؛ انتقل إليه بعد مراجعة البطاقات.';
+   const practice=document.createElement('button');practice.type='button';practice.className='btn';practice.textContent='انتقل إلى اختبار المفردات';practice.addEventListener('click',()=>document.querySelector('nav button[data-tab="practice"]')?.click());
+   document.querySelector('#vocab')?.append(note,practice);
+   const start=document.querySelector('#start');
+   if(start){const old=start.onclick;start.onclick=()=>{if(old)old();document.querySelector('nav button[data-tab="cards"]')?.click();};}
+  }
+ }else if(path.match(/unit-0[5678]\.html$/)){
+  const root=document.querySelector('#vocab .vocab');
+  if(root){
+   const items=[...root.querySelectorAll(':scope > .word')].map(card=>({
+    word:card.querySelector('.en')?.textContent.trim()||'',
+    meaning:card.querySelector('b')?.textContent.trim()||'',
+    example:card.querySelector('.example')?.textContent.trim()||''
+   })).filter(x=>x.word);
+   makeFlash(items,root);
+   const start=document.querySelector('#start');
+   if(start){const old=start.onclick;start.onclick=()=>{if(old)old();document.querySelector('nav button[data-tab="cards"]')?.click();};}
+  }
+ }
+})();
+</script>
+</body></html>
