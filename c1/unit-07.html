@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الوحدة السابعة C1 | الثقافة والمجتمع والتحولات العالمية — المتعلم الذكي</title>
+<meta name="description" content="وحدة C1 تفاعلية لتحليل الثقافة والهوية والتحولات الاجتماعية والعولمة والتغير الثقافي.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8fb;--card:#fff;--ink:#16293a;--muted:#5a6b7a;--line:#d7e5f1;--brand:#1d527a;--soft:#eaf3fa;--gold:#f4b400;--warm:#fff7e6;--ok:#1b7f4b;--okbg:#e3f5ea;--bad:#b3261e;--badbg:#fbe7e5}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a24;--card:#16242f;--ink:#e8f0f6;--muted:#9db0c0;--line:#2a4153;--brand:#6bb4e6;--soft:#1b3243;--warm:#33290f;--ok:#6fd49a;--okbg:#173325;--bad:#ff8a80;--badbg:#3a1b19}}
+*{box-sizing:border-box}body{margin:0;padding:0 14px 40px;background:var(--bg);color:var(--ink);font:16px/1.8 Cairo,system-ui,sans-serif}.wrap{max-width:800px;margin:auto}.hero{margin:0 -14px;padding:22px 14px;background:linear-gradient(135deg,#1d527a,#2f7fb8);color:#fff}.in{max-width:800px;margin:auto}.crumb a{color:#ffd166;font-weight:700}.hero h1{font-size:1.45rem;line-height:1.5;margin:8px 0}.goal{color:#e6f2fb;margin:0}.bar{height:9px;background:#ffffff40;border-radius:20px;margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold)}.barlbl{font-size:.86rem;color:#e6f2fb}nav{position:sticky;top:0;z-index:3;display:flex;gap:7px;overflow:auto;margin:0 -14px;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line)}button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:8px 13px;background:var(--card);color:var(--ink);white-space:nowrap}nav button[aria-selected=true],.primary{background:var(--brand);color:#fff;border-color:var(--brand)}nav button.done:after{content:' ✓';color:var(--gold)}.panel{display:none;padding-top:17px}.panel.on{display:block}h2{font-size:1.25rem;color:var(--brand);margin:0 0 6px}.lead,.small,.why{color:var(--muted)}.card,.q{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin:10px 0}.en{direction:ltr;text-align:left;font-family:Arial,sans-serif}.rule{padding:13px;background:var(--warm);border:1px solid var(--line);border-radius:13px;margin:12px 0}.rule code{display:block;direction:ltr;text-align:left;white-space:pre-wrap;font:600 1rem/1.8 Arial}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.opt{white-space:normal;background:var(--soft)}.opt.ok{background:var(--okbg);color:var(--ok)}.opt.no{background:var(--badbg);color:var(--bad)}.opt:disabled{cursor:default}.why{font-size:.9rem}.read{direction:ltr;text-align:left;font:1.03rem/2 Arial,sans-serif}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}textarea{width:100%;min-height:155px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:1rem/1.7 Arial,sans-serif;direction:ltr;text-align:left}.toast{color:var(--ok);font-weight:bold}footer{text-align:center;margin-top:25px;color:var(--muted)}footer a{color:var(--brand);font-weight:700}button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.word{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px}
+.word .en{font-weight:700;color:var(--brand);font-size:1.05rem;margin-bottom:4px}
+.word b{display:block;margin:3px 0}
+.example{direction:ltr;text-align:left;font: .94rem/1.7 Arial,sans-serif;color:var(--muted);margin-top:5px}
+.callout{background:var(--warm);border-right:4px solid var(--gold);padding:12px 14px;border-radius:10px;margin:12px 0}
+.question,.q{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px;margin:12px 0}
+.options{display:grid;gap:7px;margin-top:10px}
+.options label{display:block;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
+.options label:has(input:checked){border-color:var(--brand2);background:var(--warm)}
+.options label.correct{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.options label.incorrect{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+button[id^="check"]{display:none!important}
+.options input{margin-left:7px;accent-color:var(--brand)}
+.feedback{display:none;margin-top:9px;padding:9px 12px;border-radius:9px}
+.feedback.show{display:block}.feedback.correct{background:var(--okbg);color:var(--ok)}.feedback.incorrect{background:var(--badbg);color:var(--bad)}
+.counter,.result,.checklist{margin:10px 0}
+.checklist label{display:block;padding:5px 0}
+@media(max-width:560px){.hero{padding:20px 14px}.hero h1{font-size:1.25rem}.panel{padding:14px}nav{gap:5px}nav button{font-size:.86rem;padding:7px 9px}}
+</style></head>
+<body>
+<header class="hero"><div class="in"><div class="crumb"><a href="./index.html">فهرس وحدات C1</a>　←　الوحدة 7</div><h1>الوحدة 7: الثقافة والمجتمع والتحولات العالمية <span class="en">(Culture, Society and Global Change)</span></h1><p class="goal">حلّل كيف تتشكل الهوية والقيم والمؤسسات في عالم مترابط، وناقش التغير الاجتماعي والثقافي بلغة دقيقة ومتوازنة.</p><div class="bar"><i id="fill"></i></div><div class="barlbl" id="progress">أنجزت 0 من 5 أقسام</div></div></header><main class="wrap"><nav id="tabs"><button data-tab="intro" aria-selected="true">① التمهيد</button><button data-tab="vocab">② المفردات</button><button data-tab="language">③ الشرح والتحليل</button><button data-tab="reading">④ القراءة النقدية</button><button data-tab="practice">⑤ التطبيق العملي</button></nav><section class="panel on" id="intro"><h2>الثقافة والمجتمع والتحولات العالمية</h2><p>الثقافة ليست مجموعة عادات ثابتة؛ إنها منظومة متغيرة من المعاني والقيم والممارسات، تتشكل عبر اللغة والتعليم والإعلام والهجرة والتقنية والتفاعل بين المجتمعات. في هذه الوحدة ستتعامل مع قضايا الهوية والانتماء والتنوع والتغير الاجتماعي، وتتجنب التعميمات التي تختزل المجتمعات في صورة واحدة.</p><p><b>بنهاية الوحدة ستكون قادرًا على:</b> تحليل مفاهيم الثقافة والهوية، وشرح التغير الاجتماعي، ومناقشة أثر العولمة، والتمييز بين التعميم المدعوم والصورة النمطية، وبناء حجة متوازنة تراعي اختلاف السياقات.</p><div class="card"><button class="btn primary" id="start">ابدأ الوحدة</button></div></section><section class="panel" id="vocab"><h2>1. مفردات C1 في الثقافة والمجتمع</h2><p class="muted">راجع المعنى الدقيق لكل مصطلح، ثم اربطه بالسياق قبل استخدامه.</p><div class="vocab">
+<div class="word"><div class="en">cultural heritage</div><b>التراث الثقافي وما ينتقل بين الأجيال</b><div class="example">The project aims to preserve cultural heritage while supporting contemporary artistic practice.</div></div>
+<div class="word"><div class="en">social cohesion</div><b>التماسك الاجتماعي وروابط الثقة والتعاون</b><div class="example">Inclusive public services can contribute to social cohesion.</div></div>
+<div class="word"><div class="en">collective identity</div><b>الهوية الجمعية التي يشترك فيها أفراد جماعة</b><div class="example">Collective identity may evolve as communities reinterpret their shared history.</div></div>
+<div class="word"><div class="en">cultural assimilation</div><b>الاستيعاب الثقافي في ثقافة مهيمنة</b><div class="example">Critics argued that the policy placed pressure on minorities to undergo cultural assimilation.</div></div>
+<div class="word"><div class="en">pluralism</div><b>التعددية وقبول وجود هويات ووجهات نظر متعددة</b><div class="example">Pluralism requires institutions to accommodate legitimate differences.</div></div>
+<div class="word"><div class="en">intergenerational</div><b>ما يمتد أو يحدث بين الأجيال</b><div class="example">The study examined intergenerational changes in language use.</div></div>
+<div class="word"><div class="en">marginalisation</div><b>التهميش والإقصاء من المشاركة أو الموارد</b><div class="example">The report explored how rural communities experience marginalisation.</div></div>
+<div class="word"><div class="en">social mobility</div><b>الحراك الاجتماعي وتغير الموقع الاجتماعي أو الاقتصادي</b><div class="example">Access to quality education can improve social mobility.</div></div>
+<div class="word"><div class="en">diaspora</div><b>جماعة تعيش خارج موطنها الأصلي مع روابط ممتدة به</b><div class="example">Diaspora communities often maintain transnational cultural networks.</div></div>
+<div class="word"><div class="en">globalisation</div><b>العولمة وتزايد الترابط بين المجتمعات والاقتصادات</b><div class="example">Globalisation has accelerated the circulation of ideas and cultural products.</div></div>
+<div class="word"><div class="en">cultural appropriation</div><b>استحواذ ثقافي على عناصر من ثقافة أخرى دون مراعاة سياقها أو أصحابها</b><div class="example">The debate concerned cultural appropriation and the commercial use of sacred designs.</div></div>
+<div class="word"><div class="en">resilience</div><b>القدرة على التكيف والتعافي أمام الضغوط والتغير</b><div class="example">Community resilience depends partly on trust and local networks.</div></div>
+</div></section><section class="panel" id="language"><h2>2. تحليل الثقافة والتغير الاجتماعي</h2>
+<h3>أ. الثقافة ديناميكية وليست ثابتة</h3><p>تتغير الممارسات الثقافية مع انتقال الناس والأفكار والتقنيات، لكن التغير لا يحدث بالسرعة نفسها أو بالطريقة ذاتها في كل مجتمع. تجنب عبارات مثل «كل أفراد هذه الثقافة...» واستبدلها بتحديد الفئة والسياق والفترة الزمنية.</p><div class="callout"><b>صياغة أكثر دقة:</b><div class="en">Although the practice remains significant in some communities, its meaning has been reinterpreted across generations.</div>رغم استمرار أهمية هذه الممارسة في بعض المجتمعات، فقد أُعيد تفسير معناها عبر الأجيال.</div>
+<h3>ب. الهوية والانتماء</h3><p>قد يحمل الفرد هويات متعددة تتصل باللغة والمنطقة والمهنة والجيل والتجربة الشخصية. هذه الهويات ليست بالضرورة متعارضة؛ فقد تتكامل أو تتغير أهميتها بحسب الموقف.</p><div class="callout"><div class="en">Identity is often negotiated rather than simply inherited.</div>غالبًا ما تتشكل الهوية من خلال التفاعل والتفاوض، لا بمجرد انتقالها من جيل إلى آخر.</div>
+<h3>ج. العولمة والتوطين الثقافي</h3><p>لا تعني العولمة اختفاء الاختلافات تلقائيًا. فقد تنتشر المنتجات والأفكار عالميًا، ثم يعاد تكييفها محليًا وفق اللغة والقيم والاحتياجات. ويُشار إلى هذا التفاعل أحيانًا بمفهوم <span class="en">glocalisation</span>.</p>
+<h3>د. التعددية والاندماج</h3><p>ينبغي التمييز بين المشاركة في مؤسسات المجتمع، والاستيعاب الذي يطلب من الأفراد التخلي عن هوياتهم. التعددية تتيح المشاركة المشتركة مع احترام الاختلافات المشروعة، بينما يتطلب التماسك الاجتماعي عدالة وفرصًا ومؤسسات موثوقة.</p>
+<h3>هـ. بناء تعميم مسؤول</h3><ul><li>حدد المجتمع أو الفئة التي تتحدث عنها.</li><li>اذكر السياق الزمني والمكاني.</li><li>استند إلى أكثر من مثال أو مصدر.</li><li>أشر إلى الاستثناءات والاختلافات الداخلية.</li></ul><div class="callout"><b>لغة أكاديمية متزنة:</b><div class="en">The evidence points to a broader shift, although the pattern is neither uniform nor experienced equally across social groups.</div>تشير الأدلة إلى تحول أوسع، وإن لم يكن النمط موحدًا أو متساوي التأثير في جميع الفئات الاجتماعية.</div>
+</section><section class="panel" id="reading"><h2>3. قراءة نقدية: التحول الثقافي في مدينة متعددة الخلفيات</h2><p>اقرأ النص التالي، ثم حلّل العلاقة بين التغير الثقافي والسياسات العامة.</p>
+<div class="en" style="line-height:1.9;background:#f7fafc;padding:14px;border-radius:12px">Over the past two decades, the port city of Northbridge has become home to communities with increasingly varied linguistic and cultural backgrounds. Local schools initially responded by offering additional language support, while some civic groups argued that public institutions should do more to recognise the cultural knowledge residents bring with them. A subsequent municipal programme funded multilingual community projects, oral-history archives and shared public events. Supporters described the initiative as an investment in social cohesion; critics questioned whether short-term grants could address deeper inequalities in housing, employment and political representation. An independent evaluation found that participation had increased in several districts, but it cautioned that attendance figures alone could not demonstrate lasting trust or equal influence over local decisions. The report recommended sustained consultation, transparent funding criteria and better representation of under-served neighbourhoods. It also noted that cultural change was not a one-way process: long-established residents and newer communities were both adapting their practices through everyday interaction.</div>
+<p>لا يختزل النص التحول في اتجاه واحد؛ فهو يعرض فرص التفاعل، ويشير إلى قيود البرامج القصيرة، ويميّز بين زيادة المشاركة وقياس الثقة أو النفوذ الفعلي.</p>
+<div id="readingQuiz">
+<div class="question" data-answer="b" data-explain="البرنامج دعم مشروعات متعددة اللغات وأرشيفات التاريخ الشفهي وفعاليات مشتركة، بهدف تعزيز المشاركة والتفاعل."><p>1. ما الذي تضمنه البرنامج البلدي؟</p><div class="options"><label><input type="radio" name="r1" value="a"> فرض لغة واحدة على جميع السكان.</label><label><input type="radio" name="r1" value="b"> دعم مشروعات مجتمعية متعددة اللغات وفعاليات مشتركة.</label><label><input type="radio" name="r1" value="c"> إلغاء خدمات الدعم اللغوي في المدارس.</label></div><div class="feedback"></div></div>
+<div class="question" data-answer="a" data-explain="زيادة الحضور لا تثبت وحدها وجود ثقة مستدامة أو تأثير متكافئ في القرارات المحلية."><p>2. ما التحفظ الذي ذكره التقييم المستقل؟</p><div class="options"><label><input type="radio" name="r2" value="a"> أعداد المشاركين لا تكفي لإثبات الثقة أو التأثير المتكافئ.</label><label><input type="radio" name="r2" value="b"> لم يشارك أي سكان في البرنامج.</label><label><input type="radio" name="r2" value="c"> لم تتغير الخلفيات اللغوية في المدينة.</label></div><div class="feedback"></div></div>
+<div class="question" data-answer="c" data-explain="النص يذكر أن البرامج الثقافية لا تعالج وحدها أوجه عدم المساواة في السكن والعمل والتمثيل السياسي."><p>3. ما الذي رأى المنتقدون أنه يحتاج إلى معالجة أعمق؟</p><div class="options"><label><input type="radio" name="r3" value="a"> عدد الفعاليات الفنية فقط.</label><label><input type="radio" name="r3" value="b"> أرشفة التاريخ الشفهي.</label><label><input type="radio" name="r3" value="c"> أوجه عدم المساواة في السكن والعمل والتمثيل.</label></div><div class="feedback"></div></div>
+<div class="question" data-answer="b" data-explain="التغير الثقافي متبادل؛ فالسكان القدامى والجدد يتكيفون عبر التفاعل اليومي."><p>4. كيف يصف النص التغير الثقافي؟</p><div class="options"><label><input type="radio" name="r4" value="a"> عملية أحادية الاتجاه تقتصر على الوافدين.</label><label><input type="radio" name="r4" value="b"> عملية متبادلة يتأثر فيها السكان من خلفيات مختلفة.</label><label><input type="radio" name="r4" value="c"> عملية تتوقف بمجرد إطلاق برنامج حكومي.</label></div><div class="feedback"></div></div>
+<div class="question" data-answer="a" data-explain="التوصيات تجمع بين الاستمرارية والشفافية والاستماع وتمثيل الأحياء الأقل خدمة."><p>5. أي توصية تتفق مع التقييم؟</p><div class="options"><label><input type="radio" name="r5" value="a"> استمرار التشاور وشفافية التمويل وتحسين التمثيل.</label><label><input type="radio" name="r5" value="b"> الاكتفاء بعدّ الحضور في الفعاليات.</label><label><input type="radio" name="r5" value="c"> إيقاف التواصل مع الأحياء الأقل مشاركة.</label></div><div class="feedback"></div></div>
+<div class="question" data-answer="c" data-explain="النص يقدم منافع محتملة ومخاوف واقعية، ولا يصور المبادرة كحل كامل أو فشل مطلق."><p>6. ما الاستنتاج الأكثر اتزانًا؟</p><div class="options"><label><input type="radio" name="r6" value="a"> الفعاليات الثقافية تزيل جميع أشكال التفاوت.</label><label><input type="radio" name="r6" value="b"> التنوع يؤدي بالضرورة إلى ضعف التماسك.</label><label><input type="radio" name="r6" value="c"> المبادرات الثقافية قد تدعم التفاعل، لكنها تحتاج إلى سياسات أوسع ومستدامة.</label></div><div class="feedback"></div></div>
+<div class="result" aria-live="polite"></div></div></section><section class="panel" id="practice"><h2>4. تدريب المفردات والتحليل</h2><div id="skillsQuiz">
+<div class="question" data-answer="b" data-explain="Pluralism refers to the coexistence and recognition of different identities and perspectives."><p>1. A society that recognises different identities and viewpoints is demonstrating…</p><div class="options"><label><input type="radio" name="s1" value="a"> assimilation.</label><label><input type="radio" name="s1" value="b"> pluralism.</label><label><input type="radio" name="s1" value="c"> marginalisation.</label></div><div class="feedback"></div></div>
+<div class="question" data-answer="c" data-explain="Social cohesion concerns trust, connection and cooperation among members of a society."><p>2. Social cohesion is most closely associated with…</p><div class="options"><label><input type="radio" name="s2" value="a"> the disappearance of all disagreement.</label><label><input type="radio" name="s2" value="b"> identical cultural practices.</label><label><input type="radio" name="s2" value="c"> trust, connection and cooperation.</label></div><div class="feedback"></div></div>
+<div class="question" data-answer="a" data-explain="The statement qualifies the pattern and avoids presenting a diverse population as culturally uniform."><p>3. Which sentence avoids an unsupported cultural generalisation?</p><div class="options"><label><input type="radio" name="s3" value="a"> Some younger residents in the surveyed districts reported changing language practices.</label><label><input type="radio" name="s3" value="b"> Everyone in that culture thinks in exactly the same way.</label><label><input type="radio" name="s3" value="c"> The entire community rejects every social change.</label></div><div class="feedback"></div></div>
+<div class="question" data-answer="b" data-explain="Intergenerational describes relationships or changes occurring between generations."><p>4. The adjective “intergenerational” refers to…</p><div class="options"><label><input type="radio" name="s4" value="a"> differences between neighbouring countries.</label><label><input type="radio" name="s4" value="b"> relationships or changes between generations.</label><label><input type="radio" name="s4" value="c"> the movement of goods across borders.</label></div><div class="feedback"></div></div>
+<div class="result" aria-live="polite"></div></div>
+<h2>5. مهمة الكتابة: تحليل تحول اجتماعي</h2><p><b>اكتب تحليلًا من 250 إلى 300 كلمة باللغة الإنجليزية</b> عن تحول ثقافي أو اجتماعي تعرفه من خلال مصادر موثوقة أو تجربة مجتمعية عامة.</p><p>ينبغي أن يتناول تحليلك:</p><ol><li>وصف التحول وتحديد المجتمع والسياق الزمني.</li><li>العوامل التي أسهمت فيه، مثل التعليم أو الهجرة أو التقنية.</li><li>أثره على الهوية والانتماء والتماسك الاجتماعي.</li><li>الفئات التي قد تستفيد أو تواجه تحديات مختلفة.</li><li>استنتاجًا متوازنًا يراعي الأدلة والاختلافات داخل المجتمع.</li></ol><p class="hint">استخدم ست مفردات على الأقل من الوحدة، وتجنب التعميمات المطلقة والصور النمطية.</p>
+<textarea id="writing" placeholder="Write your critical analysis of a social or cultural change here…"></textarea><div class="counter" id="wordCount">عدد الكلمات: 0</div><button class="btn" type="button" id="saveDraft">حفظ المسودة على هذا الجهاز</button><button class="btn secondary" type="button" id="clearDraft">مسح المسودة</button><span class="hint" id="saveStatus" aria-live="polite"></span>
+<h3>قائمة المراجعة الذاتية</h3><div class="checklist"><label><input type="checkbox"> حددت المجتمع والسياق بدل التعميم.</label><label><input type="checkbox"> ميزت بين التغير الثقافي والافتراضات الشخصية.</label><label><input type="checkbox"> ناقشت أكثر من عامل أو وجهة نظر.</label><label><input type="checkbox"> راعيت الاختلافات بين الفئات والأجيال.</label><label><input type="checkbox"> دعمت تحليلي بأمثلة أو مصادر مناسبة.</label><label><input type="checkbox"> استخدمت مفردات C1 وربطت الأفكار بوضوح.</label></div>
+<h2>6. تحدث عن التنوع والتغير</h2><p>قدّم إجابة شفوية مدتها دقيقتان إلى ثلاث دقائق عن أحد الموضوعات:</p><ul><li>Does globalisation strengthen cultural diversity or encourage cultural uniformity?</li><li>How can public institutions promote social cohesion without demanding cultural assimilation?</li><li>Can a shared national identity accommodate multiple cultural identities?</li></ul><p class="hint">نظّم إجابتك: موقف محدد، مثال، حجة مضادة، ثم استنتاج يراعي اختلاف السياقات.</p>
+<h2>تقييم التقدم</h2><div class="result" id="progressSummary">لم تُصحّح التدريبات بعد.</div><p class="hint">تُحسب نتائج الاختبارات داخل الصفحة، وتُحفظ مسودة الكتابة محليًا على جهازك عند الضغط على زر الحفظ.</p></section><footer><a href="https://motaalemsmart.wordpress.com/english/">العودة إلى الصفحة الرئيسية لتعلّم الإنجليزية</a>　│　<a href="./index.html">فهرس وحدات C1</a>　│　<a href="./unit-06.html">الوحدة السابقة</a></footer></main>
+<script>(function(){
+const KEY='c1u07:';
+const one=s=>document.querySelector(s);
+const all=s=>Array.from(document.querySelectorAll(s));
+const panels=all('.panel'),tabs=all('#tabs button'),done=new Set();
+function update(){const n=done.size;one('#fill').style.width=(n/5*100)+'%';one('#progress').textContent='أنجزت '+n+' من 5 أقسام';}
+function show(id){panels.forEach(p=>p.classList.toggle('on',p.id===id));tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)));done.add(id);update();window.scrollTo({top:0,behavior:'smooth'});}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+one('#start')?.addEventListener('click',()=>show('vocab'));
+const writing=one('#writing'),count=one('#wordCount'),status=one('#saveStatus');
+if(writing&&count){
+ const wc=s=>s.trim()?s.trim().split(/\s+/).length:0;
+ try{const v=localStorage.getItem(KEY+'draft');if(v!==null)writing.value=v}catch(e){}
+ const upd=()=>count.textContent='عدد الكلمات: '+wc(writing.value);
+ upd();writing.addEventListener('input',upd);
+ one('#saveDraft')?.addEventListener('click',()=>{try{localStorage.setItem(KEY+'draft',writing.value);status.textContent=' — تم حفظ المسودة محليًا.'}catch(e){status.textContent=' — تعذر الحفظ في هذا المتصفح.'}});
+ one('#clearDraft')?.addEventListener('click',()=>{writing.value='';upd();try{localStorage.removeItem(KEY+'draft')}catch(e){}status.textContent=' — مُسحت المسودة المحفوظة.'});
+}
+const scores={};
+function finishQuiz(id){
+ const qs=all('#'+id+' .question');
+ if(!qs.length||!qs.every(q=>q.dataset.done==='1'))return;
+ const score=qs.filter(q=>q.dataset.correct==='1').length;
+ scores[id]=score;
+ const result=one('#'+id+' .result');
+ if(result)result.textContent='النتيجة: '+score+' من '+qs.length+' — أحسنت، أكملت التدريب.';
+ done.add(id==='quiz'||id==='readingQuiz'?'reading':'practice');
+ const summary=one('#progressSummary');
+ if(summary)summary.textContent=Object.entries(scores).map(([k,v])=>k+': '+v).join(' · ');
+ update();
+}
+all('.question').forEach(q=>{
+ q.querySelectorAll('input[type=radio]').forEach(input=>input.addEventListener('change',()=>{
+  if(q.dataset.done==='1')return;
+  const chosen=q.querySelector('input:checked');if(!chosen)return;
+  const correct=chosen.value===q.dataset.answer;
+  q.dataset.done='1';q.dataset.correct=correct?'1':'0';
+  q.querySelectorAll('input').forEach(x=>{
+   x.disabled=true;
+   const label=x.closest('label');
+   if(x.value===q.dataset.answer)label?.classList.add('correct');
+   if(x===chosen&&!correct)label?.classList.add('incorrect');
+  });
+  const fb=q.querySelector('.feedback');
+  fb.className='feedback show '+(correct?'correct':'incorrect');
+  fb.textContent=(correct?'إجابة صحيحة. ':'ليست الإجابة الأدق. ')+q.dataset.explain;
+  const parent=q.closest('[id]');
+  if(parent)finishQuiz(parent.id);
+ }));
+});
+all('.checklist input[type=checkbox]').forEach((c,i)=>{try{c.checked=localStorage.getItem(KEY+'check'+i)==='1'}catch(e){}c.addEventListener('change',()=>{try{localStorage.setItem(KEY+'check'+i,c.checked?'1':'0')}catch(e){}})});
+update();
+})();</script>
+<style>
+.vocab-audio .btn{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--card);color:var(--ink)}
+.vocab-audio .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+.vocab-audio .flash{width:100%;min-height:190px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;padding:20px;cursor:pointer;text-align:center}
+.vocab-audio .word{font:700 1.9rem Arial,sans-serif;direction:ltr;color:var(--brand);margin:4px 0}
+.vocab-audio .meaning{font-size:1.2rem;font-weight:700;color:var(--brand)}
+.vocab-audio .example{direction:ltr;text-align:left;font:1rem/1.8 Arial,sans-serif;color:var(--muted);margin-top:10px}
+.vocab-audio .audio-status{font-size:.88rem;color:var(--muted);min-height:1.5em;text-align:center}
+.vocab-audio .flash-nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:9px}
+.vocab-audio .flash-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+</style>
+<script>
+(function(){
+ const say=(text,status)=>{
+  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){if(status)status.textContent='ميزة النطق غير مدعومة في هذا المتصفح.';return;}
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang='en-US';utterance.rate=.88;
+  if(status){utterance.onstart=()=>status.textContent='جارٍ تشغيل النطق…';utterance.onend=()=>status.textContent='';utterance.onerror=()=>status.textContent='تعذر تشغيل الصوت؛ حاول مرة أخرى.';}
+  window.speechSynthesis.speak(utterance);
+ };
+ const addCardsTab=(panel)=>{
+  const nav=document.querySelector('nav, .tabs');
+  if(!nav||nav.querySelector('button[data-tab="cards"]'))return null;
+  const btn=document.createElement('button');btn.type='button';btn.dataset.tab='cards';btn.textContent='بطاقات المفردات';
+  nav.insertBefore(btn,nav.firstElementChild);
+  btn.addEventListener('click',()=>{
+   nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b===btn?'true':'false'));
+   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p===panel));
+  });
+  return btn;
+ };
+ const makeFlash=(items,anchor)=>{
+  if(!items.length||!anchor)return;
+  const panel=document.createElement('section');panel.className='panel';panel.id='cards';
+  const h=document.createElement('h2');h.textContent='بطاقات المفردات';
+  const lead=document.createElement('p');lead.className='lead';lead.textContent='راجع الكلمات ومعانيها وأمثلتها. اقلب البطاقة واستمع إلى النطق، وانتقل بين المفردات أو اخلط ترتيبها.';
+  const host=document.createElement('div');host.className='vocab-audio card';
+  const top=document.createElement('div');top.className='flash-top';
+  const count=document.createElement('span');count.className='small';
+  const shuffle=document.createElement('button');shuffle.type='button';shuffle.className='btn';shuffle.textContent='خلط البطاقات';
+  top.append(count,shuffle);
+  const flash=document.createElement('button');flash.type='button';flash.className='flash';flash.setAttribute('aria-label','اقلب بطاقة المفردة');
+  const controls=document.createElement('div');controls.className='flash-nav';
+  const prev=document.createElement('button');prev.type='button';prev.className='btn';prev.textContent='السابق';
+  const speak=document.createElement('button');speak.type='button';speak.className='btn primary';speak.textContent='🔊 استمع';
+  const next=document.createElement('button');next.type='button';next.className='btn';next.textContent='التالي';
+  controls.append(prev,speak,next);
+  const status=document.createElement('div');status.className='audio-status';status.setAttribute('aria-live','polite');
+  host.append(top,flash,controls,status);panel.append(h,lead,host);
+  const first=document.querySelector('.panel');
+  first.parentNode.insertBefore(panel,first);
+  addCardsTab(panel);
+  anchor.hidden=true;
+  let index=0,flipped=false;
+  const render=()=>{
+   const item=items[index];count.textContent='المفردة '+(index+1)+' من '+items.length;
+   flash.replaceChildren();
+   if(flipped){
+    const meaning=document.createElement('div');meaning.className='meaning';meaning.textContent=item.meaning||'';
+    const example=document.createElement('div');example.className='example';example.textContent=item.example||'';
+    const hint=document.createElement('div');hint.className='small';hint.textContent='اضغط للعودة إلى الكلمة';
+    flash.append(meaning,example,hint);
+   }else{
+    const word=document.createElement('div');word.className='word';word.textContent=item.word;
+    const hint=document.createElement('div');hint.className='small';hint.textContent='اضغط لعرض المعنى والمثال';
+    flash.append(word,hint);
+   }
+   status.textContent='';
+  };
+  flash.addEventListener('click',()=>{flipped=!flipped;render()});
+  prev.addEventListener('click',()=>{index=(index+items.length-1)%items.length;flipped=false;render()});
+  next.addEventListener('click',()=>{index=(index+1)%items.length;flipped=false;render()});
+  speak.addEventListener('click',()=>say(items[index].word+'. '+(items[index].example||''),status));
+  shuffle.addEventListener('click',()=>{for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}index=0;flipped=false;render()});
+  render();
+ };
+ const path=location.pathname;
+ if(path.endsWith('/unit-01.html')){
+  const flash=document.querySelector('#flash');
+  const row=document.querySelector('#vocab .row');
+  const card=flash?.closest('.card');
+  if(flash&&row&&card){
+   const speak=document.createElement('button');speak.type='button';speak.className='btn primary';speak.textContent='🔊 استمع';speak.id='c1SpeakWord';
+   const status=document.createElement('span');status.className='small';status.setAttribute('aria-live','polite');
+   row.append(speak,status);
+   const sync=()=>{const word=flash.querySelector('.word');if(word&&word.textContent.trim())flash.dataset.currentWord=word.textContent.trim();};
+   new MutationObserver(sync).observe(flash,{childList:true,subtree:true,characterData:true});sync();
+   speak.addEventListener('click',()=>say(flash.dataset.currentWord||'',status));
+   const panel=document.createElement('section');panel.className='panel';panel.id='cards';
+   const h=document.createElement('h2');h.textContent='بطاقات المفردات';
+   const lead=document.createElement('p');lead.className='lead';lead.textContent='اقلب البطاقات لمراجعة المفردات الدقيقة، واستمع إلى النطق الإنجليزي كما في بقية المستويات.';
+   panel.append(h,lead,card);
+   const first=document.querySelector('.panel');first.parentNode.insertBefore(panel,first);
+   addCardsTab(panel);
+   const vocab=document.querySelector('#vocab');
+   vocab.querySelector('h2').textContent='اختبار المفردات';
+   const p=vocab.querySelector('.lead');if(p)p.textContent='اختبر فهمك لمعاني المفردات واستخدامها في السياق، مع التصحيح والتفسير.';
+   const begin=document.querySelector('#begin');
+   if(begin){const old=begin.onclick;begin.onclick=()=>{if(old)old();document.querySelector('nav button[data-tab="cards"], .tabs button[data-tab="cards"]')?.click();};}
+  }
+ }else if(path.match(/unit-0[234]\.html$/)){
+  const root=document.querySelector('#words');
+  if(root){
+   const items=[...root.querySelectorAll(':scope > .card')].map(card=>{
+    const head=card.querySelector('.en');const word=head?head.textContent.replace(/^\s*\d+\.\s*/,'').trim():'';
+    const meaning=[...card.children].find(el=>el.tagName==='DIV'&&!el.classList.contains('small'))?.textContent.trim()||'';
+    const example=card.querySelector('.small')?.textContent.trim()||'';
+    return {word,meaning,example};
+   }).filter(x=>x.word);
+   makeFlash(items,root);
+   const note=document.createElement('p');note.className='lead';note.textContent='اختبار المفردات والتحليل موجود في قسم التدريبات؛ انتقل إليه بعد مراجعة البطاقات.';
+   const practice=document.createElement('button');practice.type='button';practice.className='btn';practice.textContent='انتقل إلى اختبار المفردات';practice.addEventListener('click',()=>document.querySelector('nav button[data-tab="practice"]')?.click());
+   document.querySelector('#vocab')?.append(note,practice);
+   const start=document.querySelector('#start');
+   if(start){const old=start.onclick;start.onclick=()=>{if(old)old();document.querySelector('nav button[data-tab="cards"]')?.click();};}
+  }
+ }else if(path.match(/unit-0[56]\.html$/)){
+  const root=document.querySelector('#vocab .vocab');
+  if(root){
+   const items=[...root.querySelectorAll(':scope > .word')].map(card=>({
+    word:card.querySelector('.en')?.textContent.trim()||'',
+    meaning:card.querySelector('b')?.textContent.trim()||'',
+    example:card.querySelector('.example')?.textContent.trim()||''
+   })).filter(x=>x.word);
+   makeFlash(items,root);
+   const start=document.querySelector('#start');
+   if(start){const old=start.onclick;start.onclick=()=>{if(old)old();document.querySelector('nav button[data-tab="cards"]')?.click();};}
+  }
+ }
+})();
+</script>
+</body></html>
